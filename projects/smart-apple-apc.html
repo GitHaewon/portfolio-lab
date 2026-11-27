@@ -30,7 +30,7 @@
         </nav>
         <p class="detail-kicker">3인 팀 프로젝트 · 로보틱스 시뮬레이션</p>
         <h1 id="project-title">Smart APC · 사과 선별·물류 자동화</h1>
-        <p>카메라로 사과 등급을 판정하고, AMR(자율주행 이동로봇)이 등급별 적재 구역으로 운반하는 농산물산지유통센터(APC)를 ROS 2와 Gazebo 시뮬레이션으로 구현합니다. 저는 AMR 주행·물류 파트를 맡고 있습니다.</p>
+        <p>ROS 2와 Gazebo로 사과 선별과 등급별 운반을 연결하는 팀 프로젝트에서 AMR 주행·물류를 맡았습니다. 등급 수신부터 구역 배정, FIFO 작업 큐, 상태 발행까지 모의 실행에서 동작하며, Nav2 주행 연동은 다음 단계입니다.</p>
         <div class="detail-chips">
           <span class="status status-active">진행 중</span>
           <span>ROS 2</span>
@@ -55,7 +55,7 @@
               <li><h3>① 컨베이어 · 카메라</h3><p>Gazebo 월드에서 사과가 주기적으로 스폰되어 컨베이어를 따라 이동하고, 카메라 영상이 ROS 2 토픽으로 전달됩니다.</p></li>
               <li><h3>② 등급 판정</h3><p>YOLO 기반 비전 노드가 사과를 특·상·보통·비상품 4등급으로 판정하고 지름과 결함 비율을 함께 발행합니다.</p></li>
               <li><h3>③ 운반 작업 관리</h3><p>AMR 노드가 판정 결과를 받아 등급별 적재 구역을 배정하고, 운반 작업을 큐에 쌓아 순서대로 처리합니다.</p></li>
-              <li><h3>④ 주행 · 하역</h3><p>Nav2로 배정된 구역까지 자율주행한 뒤 하역하고, 로봇 상태(대기·적재·이동·하역)를 실시간으로 발행합니다.</p></li>
+              <li><h3>④ 주행 · 하역 계획</h3><p>배정된 구역까지 Nav2로 이동한 뒤 하역 단계로 넘길 계획입니다. 현재 모의 실행에서는 이동 시간을 모사해 로봇 상태를 발행합니다.</p></li>
             </ol>
             <p class="physical-ai-next">세 파트는 공통 메시지(<code>AppleGrade</code>, <code>AmrStatus</code>)와 토픽 규약으로만 연결됩니다. 모든 노드에 <code>mock</code> 모드가 있어서, 다른 파트가 완성되기 전에도 각자 가짜 입력으로 개발하고 테스트할 수 있습니다.</p>
           </section>
@@ -65,10 +65,10 @@
             <p>3인 팀에서 비전 / AMR / 시뮬레이션·통합으로 나눈 가운데 <strong>AMR 주행·물류 패키지(<code>apc_amr</code>)</strong>를 맡았습니다. 비전 노드가 내보낸 등급 판정을 받아 사과가 실제로 알맞은 구역에 도착하게 만드는 부분입니다.</p>
             <ul>
               <li><strong>등급 → 구역 배정.</strong> 특·상·보통·비상품을 각각 A·B·C·R 구역에 대응시키고, 구역 좌표는 설정 파일(<code>zones.yaml</code>)로 관리해 월드가 바뀌어도 코드를 고치지 않게 합니다.</li>
-              <li><strong>Nav2 주행.</strong> <code>NavigateToPose</code> 액션 클라이언트를 구현해 배정된 구역 좌표로 로봇을 보내고, 도착 결과를 받아 하역 단계로 넘깁니다.</li>
-              <li><strong>적재·하역 시퀀스.</strong> 적재 → 이동 → 하역 → 대기로 이어지는 상태 전이를 정의하고, 각 상태를 모니터링 토픽으로 발행합니다.</li>
+              <li><strong>Nav2 주행 연동 예정.</strong> <code>NavigateToPose</code> 액션 클라이언트를 연결해 배정 구역으로 이동하고 도착 결과를 하역 단계로 전달할 계획입니다.</li>
+              <li><strong>적재·하역 시퀀스 계획.</strong> 적재 → 이동 → 하역 → 대기의 상태 전이를 정의하고 모니터링 토픽으로 발행할 계획입니다.</li>
               <li><strong>작업 큐 정책.</strong> 기본은 선입선출(FIFO)로 처리하고, 필요하면 등급 우선순위 방식을 추가해 비교합니다.</li>
-              <li><strong>운반 성능 측정.</strong> 작업당 소요 시간과 처리량을 지표로 정리합니다.</li>
+              <li><strong>운반 성능 측정 예정.</strong> 통합 시연에서 작업당 소요 시간과 처리량을 확인할 계획입니다.</li>
             </ul>
             <p>개발 환경을 정할 때 <strong>Ubuntu 26.04 LTS + ROS 2 Lyrical + Gazebo Jetty 조합을 제안</strong>해 팀 표준으로 채택되었습니다. 2031년까지 지원되는 최신 LTS이고 Nav2 바이너리가 배포되는 것을 확인한 뒤 제안했습니다.</p>
           </section>
@@ -111,7 +111,7 @@
             <div><dt>현재 상태</dt><dd>진행 중 · 환경 구축 및 인터페이스 확정</dd></div>
             <div><dt>형태</dt><dd>3인 팀 프로젝트 (전주대학교 인공지능학과)</dd></div>
             <div><dt>기간</dt><dd>2026.11 ~ 2026.12 (12월 중순 시연 예정)</dd></div>
-            <div><dt>본인 역할</dt><dd>AMR 주행·물류 (<code>apc_amr</code>) — 구역 배정, Nav2 주행, 작업 큐, 운반 지표</dd></div>
+            <div><dt>본인 역할</dt><dd>AMR 주행·물류 (<code>apc_amr</code>) · 구역 배정과 작업 큐, Nav2 연동 준비</dd></div>
             <div><dt>기술</dt><dd>ROS 2 Lyrical · Gazebo Jetty · Nav2 · Python</dd></div>
             <div><dt>자료 · 코드</dt><dd><a href="https://github.com/jangjunwon-dev/smart_apple_apc" target="_blank" rel="noopener">GitHub 저장소 ↗</a></dd></div>
           </dl>

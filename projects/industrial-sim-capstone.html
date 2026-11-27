@@ -11,6 +11,11 @@
   <link rel="stylesheet" href="../assets/mono.css?v=1">
   <script src="../assets/app.js" defer></script>
   <style>
+    .capstone-quick-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:840px;margin:20px 0 0;padding:0;list-style:none}
+    .capstone-quick-links a{display:block;height:100%;padding:10px 12px;border:1px solid var(--line);font-size:14px;font-weight:700}
+    .capstone-quick-links a:hover{border-color:#111;text-decoration:underline}
+    .capstone-quick-links span{display:block;color:var(--sub);font-size:12px;font-weight:400}
+    @media(max-width:700px){.capstone-quick-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
     .prompt-evidence{margin:16px 0 24px;padding:0;border:0;background:transparent;min-width:0}
     .prompt-evidence picture{display:block}
     .prompt-evidence img{display:block;width:100%;height:auto;max-width:100%;border:0;border-radius:0;background:#fff}
@@ -37,6 +42,12 @@
           <span>Nav2 AMR</span>
           <span>로봇팔 · 비전</span>
         </div>
+        <ul class="capstone-quick-links" role="list" aria-label="시연과 검증 자료">
+          <li><a href="#demo-title">시연 영상<span>2분 44초</span></a></li>
+          <li><a href="#result-title">배송 3/3건<span>시드 42 · 1회 실행</span></a></li>
+          <li><a href="https://github.com/GitHaewon/industrial-sim-capstone#테스트-실행" target="_blank" rel="noopener">단위 테스트 20/20<span>테스트 실행 안내 ↗</span></a></li>
+          <li><a href="https://github.com/GitHaewon/industrial-sim-capstone#6-설치-및-실행-방법" target="_blank" rel="noopener">재현 방법<span>설치 · 시연 실행 안내 ↗</span></a></li>
+        </ul>
       </div>
     </section>
     <div class="container detail-body">
@@ -113,7 +124,7 @@
               <li><strong>처리 시간.</strong> 적재 완료까지 118초, 전체 배송 완료까지 606초가 걸렸습니다. 운송 구간(약 488초)이 전체의 약 80%를 차지하는데, 상자 3대가 한 대씩 순서대로 이동하기 때문입니다.</li>
               <li><strong>재시도.</strong> 실패 시 최대 2회 재시도하는 정책은 단위 테스트로 검증했고, 이 실행에서는 재시도가 발생하지 않았습니다. 동적 장애물 데모에서는 Nav2의 경로 재계획을 확인했습니다.</li>
               <li><strong>비전 신뢰도(참고값).</strong> 50~60%입니다. 정답과 맞았는지를 뜻하는 분류 정확도가 아니라, 색 영역의 모양(볼록도)과 채도로 계산한 확신 점수입니다. 분류 정확도는 따로 측정하지 않았습니다.</li>
-              <li><strong>자동 테스트.</strong> 6개 패키지의 단위 테스트 20/20 통과</li>
+              <li><strong>자동 테스트.</strong> 6개 패키지의 단위 테스트 20/20 통과. <a href="https://github.com/GitHaewon/industrial-sim-capstone/blob/main/src/amr_control/test/test_amr_controller.py" target="_blank" rel="noopener">AMR 재시도·경로 테스트 코드 ↗</a></li>
             </ul>
             <figure class="shot-figure">
               <img src="../assets/industrial-sim/dashboard-delivered.jpg" width="1338" height="960" loading="lazy" decoding="async" alt="관제 대시보드 최종 화면. 성공 3, 실패 0, 실행 시간 606초, BOX A·B·C 모두 구역 도착, DOCK A·B·C 문 열림과 램프 ON, 작업 이력에 세 작업 모두 배송 완료로 표시된 모습">

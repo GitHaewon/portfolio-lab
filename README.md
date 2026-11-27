@@ -9,7 +9,7 @@
 
 > 스스로 판단하고 함께 움직이는 이동 로봇을 탐구합니다.
 
-현장에서 일하는 이동 로봇이 어떻게 스스로 판단하고, 여러 대가 어떻게 함께 일할 수 있는지를 연구하는 Physical AI 포트폴리오 사이트입니다. 카메라와 LiDAR로 주변을 이해하는 인식, 시행착오로 행동을 배우는 강화학습, 여러 로봇이 일을 나누는 멀티에이전트 협업을 스마트 팩토리·물류 시뮬레이션에서 직접 실험한 기록을 담았습니다.
+현장에서 일하는 이동 로봇이 어떻게 스스로 판단하고, 여러 대가 어떻게 함께 일할 수 있는지를 연구하는 Physical AI 포트폴리오 사이트입니다. ROS 2와 Gazebo로 스마트 팩토리 물류 공정을 통합한 결과와, 차량형 로봇의 주행 판단 및 다중 로봇 협업으로 확장하는 연구 계획을 담았습니다.
 
 <br clear="right">
 
@@ -26,14 +26,14 @@
 | 기간 | 프로젝트 | 내용 | 상태 |
 | --- | --- | --- | --- |
 | 2026.07 | [Industrial Sim Capstone](https://githaewon.github.io/portfolio-lab/projects/industrial-sim-capstone.html) | 컨베이어 · RGB-D 비전 인식 · 로봇팔 Pick & Place · Nav2 AMR 운송을 하나의 ROS 2 공정 상태 머신으로 통합 | 개인 · 완료 |
-| 2026.11 ~ | [Physical AI 멀티 로봇 주행](https://githaewon.github.io/portfolio-lab/projects/physical-ai-mobility.html) | 차량형 로봇의 이동 장애물 회피를 강화학습(PPO)으로 학습하고 MPPI와 비교, 다중 로봇 협업 주행으로 확장 | 개인 · 진행 중 |
-| 2026.11 ~ | [Smart APC](https://githaewon.github.io/portfolio-lab/projects/smart-apple-apc.html) | 카메라 사과 등급 판정 → AMR 등급별 운반. AMR 주행 · 물류(Nav2) 파트 담당 | 팀 · 진행 중 |
-| 2026.11 ~ | [전주대 도서관 책등 OCR](https://githaewon.github.io/portfolio-lab/projects/jj-library-ocr.html) | YOLO11n 청구기호 라벨 검출 + PP-OCRv5 인식 장서점검 데모. YOLO + OCR 담당 | 6인 팀 · 진행 중 |
+| 2026.11 ~ | [Physical AI 멀티 로봇 주행](https://githaewon.github.io/portfolio-lab/projects/physical-ai-mobility.html) | 가상환경 구축 및 기초 검증 중. PPO·MPPI 비교와 다중 로봇 협업 주행은 후속 실험 | 개인 · 진행 중 |
+| 2026.11 ~ | [Smart APC](https://githaewon.github.io/portfolio-lab/projects/smart-apple-apc.html) | AMR 주행·물류 담당. 모의 실행에서 등급 수신·구역 배정·FIFO·상태 발행 동작. Nav2 연동 예정 | 팀 · 진행 중 |
+| 2026.11 ~ | [전주대 도서관 책등 OCR](https://githaewon.github.io/portfolio-lab/projects/jj-library-ocr.html) | YOLO11n 청구기호 라벨 검출·OCR 담당. 사진 기반 데모의 줄 일치율 27.1% → 63.3%(EasyOCR → PP-OCRv5, 사진 7장·207줄). AR 안내는 후속 검토 | 6인 팀 · 진행 중 |
 
 ## 기술 스택
 
 - **Robotics & Simulation** — ROS 2, Gazebo, Nav2 · AMCL, RViz2, MuJoCo, State Machine Design
-- **Learning & Control** — 강화학습(PPO), MPPI, 멀티에이전트 협업
+- **Learning & Control (연구 계획)** — 강화학습(PPO)·MPPI 비교, 멀티에이전트 협업
 - **Computer Vision** — OpenCV, YOLO11n, PP-OCRv5, EasyOCR, RGB-D 위치 추정
 
 ## 사이트 구성

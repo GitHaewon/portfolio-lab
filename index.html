@@ -15,6 +15,9 @@
   <link rel="stylesheet" href="assets/mono.css?v=1">
   <script src="assets/app.js?v=multi-category" defer></script>
   <style>
+    #home .m-role{margin-bottom:12px}
+    .m-profile-demo{display:inline-block;margin-bottom:22px;padding:8px 12px;border:1px solid #111;font-size:13px;font-weight:600}
+    .m-profile-demo:hover{background:#111;color:#fff}
     .home-expanded .nav{gap:clamp(9px,1.1vw,16px)}
     .home-expanded .nav a{font-size:12px}
     .m-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #111}
@@ -78,6 +81,7 @@
           <div class="m-col">
             <p class="m-name">박해원</p>
             <p class="m-role">Physical AI Engineer · 피지컬 AI</p>
+            <a class="m-profile-demo" href="projects/industrial-sim-capstone.html#demo-title">캡스톤 시연 보기 <span aria-hidden="true">→</span></a>
             <dl class="m-kv">
               <div><dt>소속</dt><dd>전주대학교 인공지능학과 재학</dd></div>
               <div><dt>관심</dt><dd>이동 로봇 · 강화학습 · 멀티에이전트</dd></div>
@@ -87,15 +91,15 @@
           </div>
           <div class="m-col m-statement">
             <h1 id="hero-title">스스로 판단하고<br><mark>함께 움직이는 이동 로봇</mark>을<br>탐구합니다.</h1>
-            <p>사람 대신 현장에서 일하는 이동 로봇이 어떻게 스스로 판단하고, 여러 대가 어떻게 함께 일할 수 있는지에 관심이 있습니다. 카메라와 라이다(LiDAR)로 주변을 이해하는 방법, 상황에 맞는 행동을 스스로 배우는 강화학습, 여러 로봇이 일을 나누고 조율하는 멀티에이전트 시스템을 공부하며, 스마트 팩토리와 물류 시뮬레이션에서 직접 실험하고 있습니다.</p>
+            <p>ROS 2와 Gazebo로 스마트 팩토리 물류 공정을 통합했습니다. 지금은 가상환경에서 차량형 로봇의 기본 주행을 검증하며, 강화학습 기반 장애물 회피와 여러 로봇의 협업 주행을 연구하고 있습니다.</p>
             <div class="m-actions"><a href="#projects">프로젝트 보기 →</a><a href="#activities">활동 기록 ↓</a></div>
           </div>
           <div class="m-col">
             <p class="m-label">Selected Projects</p>
             <ol class="m-index">
               <li><a href="projects/industrial-sim-capstone.html"><span>2026.07</span><strong>Industrial Sim Capstone</strong><em>스마트 팩토리 물류 시뮬레이션 · 완료</em></a></li>
-              <li><a href="projects/physical-ai-mobility.html"><span>2026.11 ~</span><strong>Physical AI 멀티 로봇 주행</strong><em>강화학습 PPO vs MPPI · 연구 초기</em></a></li>
-              <li><a href="projects/smart-apple-apc.html"><span>2026.11 ~</span><strong>Smart APC</strong><em>사과 선별 · AMR 물류 · 진행 중</em></a></li>
+              <li><a href="projects/physical-ai-mobility.html"><span>2026.11 ~</span><strong>Physical AI 멀티 로봇 주행</strong><em>가상환경 구축 · 기초 검증 중</em></a></li>
+              <li><a href="projects/smart-apple-apc.html"><span>2026.11 ~</span><strong>Smart APC</strong><em>AMR 물류 담당 · 모의 운반 단계</em></a></li>
               <li><a href="projects/jj-library-ocr.html"><span>2026.11 ~</span><strong>전주대 도서관 책등 OCR</strong><em>YOLO + OCR 담당 · 진행 중</em></a></li>
             </ol>
           </div>
@@ -149,7 +153,7 @@
               <div class="project-meta"><span>02 · 2026.11 ~ · 개인</span><span class="status status-active">연구 초기</span></div>
               <h3><a href="projects/physical-ai-mobility.html">Physical AI 멀티 로봇 주행</a></h3>
               <p class="m-sub">강화학습 기반 차량형 로봇 판단</p>
-              <p>차량형 로봇이 이동 장애물 앞에서 강화학습(PPO)으로 스스로 판단하게 하고, MPPI와 비교한 뒤 여러 대의 협업 주행으로 확장. 현재 가상환경 구축 및 기초 검증 단계이며, 알고리즘 비교와 멀티 로봇 실험 예정.</p>
+              <p>차량형 로봇의 가상환경 구축 및 기초 검증 중. 이동 장애물 회피에서 강화학습(PPO)과 MPPI를 비교하고, 이후 여러 대의 협업 주행으로 확장할 계획.</p>
               <div class="project-footer"><span>강화학습 · 멀티에이전트</span><a href="projects/physical-ai-mobility.html" aria-label="Physical AI 모빌리티 자세히 보기">자세히 보기 →</a></div>
             </div>
           </article>
@@ -161,7 +165,7 @@
               <div class="project-meta"><span>03 · 2026.11 ~ · 팀</span><span class="status status-active">진행 중</span></div>
               <h3><a href="projects/smart-apple-apc.html">Smart APC</a></h3>
               <p class="m-sub">사과 선별 · 물류 자동화</p>
-              <p>카메라로 사과 등급을 판정하고 AMR이 등급별 구역으로 운반하는 과정을 ROS 2 · Gazebo로 구현.<br>AMR 주행 · 물류 파트를 맡아 Nav2 운반 기능을 개발중.</p>
+              <p>ROS 2 · Gazebo 기반 사과 선별·물류 프로젝트에서 AMR 주행·물류 담당.<br>모의 실행에서 등급 수신, 구역 배정, FIFO 작업 큐, 상태 발행까지 동작. Nav2 주행 연동 예정.</p>
               <div class="project-footer"><span>ROS 2 · Nav2 · AMR</span><a href="projects/smart-apple-apc.html" aria-label="Smart APC 자세히 보기">자세히 보기 →</a></div>
             </div>
           </article>
@@ -173,7 +177,7 @@
               <div class="project-meta"><span>04 · 2026.11 ~ · 팀</span><span class="status status-active">진행 중</span></div>
               <h3><a href="projects/jj-library-ocr.html">전주대 도서관 책등 OCR</a></h3>
               <p class="m-sub">장서점검 AI · YOLO + OCR 담당</p>
-              <p>책장 사진에서 YOLO11n으로 청구기호 스티커를 찾고 OCR로 읽는 장서점검 첫 데모를 구현.<br>OCR을 PP-OCRv5로 바꿔 줄 일치율을 2.3배 높였고(평가 사진 7장 기준), 평가 데이터를 확장 중.</p>
+              <p>책장 사진에서 YOLO11n으로 청구기호 스티커를 찾고 OCR로 읽는 장서점검 첫 데모를 구현.<br>줄 일치율 27.1% → 63.3%(EasyOCR → PP-OCRv5, 평가 사진 7장·207줄). 평가 데이터 확장 중.</p>
               <div class="project-footer"><span>YOLO11n · PP-OCRv5</span><a href="projects/jj-library-ocr.html" aria-label="전주대 도서관 책등 OCR 자세히 보기">자세히 보기 →</a></div>
             </div>
           </article>
@@ -207,12 +211,12 @@
           <p class="m-label">Physical AI</p>
           <ul class="m-list" role="list">
             <li><time datetime="2026-07">2026.07</time><div><h3><a href="projects/industrial-sim-capstone.html">Industrial Sim Capstone · 스마트 팩토리 물류 시뮬레이션</a></h3><p>RGB-D 비전 인식, 컨베이어, 로봇팔, Nav2 AMR을 하나의 ROS 2 물류 공정으로 통합.</p></div><span>개인 · 완료</span></li>
-            <li><time datetime="2026-11">2026.11 ~</time><div><h3><a href="projects/physical-ai-mobility.html">Physical AI · 강화학습 기반 멀티 로봇 주행</a></h3><p>차량형 로봇의 경로 계획과 장애물 회피를 연구하며, 실물 차량 3대의 협동 주행을 목표로 가상 주행을 준비중.</p></div><span>진행 중</span></li>
-            <li><time datetime="2026-11">2026.11 ~</time><div><h3><a href="projects/smart-apple-apc.html">Smart APC · 사과 선별 · 물류 자동화</a></h3><p>카메라가 판정한 사과 등급을 운반 구역에 연결 및 AMR 주행과 물류 제어 담당.</p></div><span>팀 · 진행 중</span></li>
+            <li><time datetime="2026-11">2026.11 ~</time><div><h3><a href="projects/physical-ai-mobility.html">Physical AI · 강화학습 기반 멀티 로봇 주행</a></h3><p>차량형 로봇의 가상환경 구축 및 기초 검증 중. 단일 차량 검증을 거쳐 실물 차량 3대의 협업 주행으로 확장할 계획.</p></div><span>진행 중</span></li>
+            <li><time datetime="2026-11">2026.11 ~</time><div><h3><a href="projects/smart-apple-apc.html">Smart APC · 사과 선별 · 물류 자동화</a></h3><p>AMR 주행·물류 담당. 모의 실행에서 등급별 구역 배정과 FIFO 작업 큐가 동작하며, Nav2 주행 연동 예정.</p></div><span>팀 · 진행 중</span></li>
           </ul>
           <p class="m-label">Vision AI</p>
           <ul class="m-list" role="list">
-            <li><time datetime="2026-11">2026.11 ~</time><div><h3><a href="projects/jj-library-ocr.html">전주대학교 도서관 협업 · 책등 OCR</a></h3><p>휴대폰AR 기반 청구기호 라벨을 검출하고 문자를 읽는 장서점검 모델 개발 중.</p></div><span>팀 · 진행 중</span></li>
+            <li><time datetime="2026-11">2026.11 ~</time><div><h3><a href="projects/jj-library-ocr.html">전주대학교 도서관 협업 · 책등 OCR</a></h3><p>책등 사진에서 청구기호 라벨을 검출하고 OCR로 읽는 데모 구현. 휴대폰 AR 안내와 기존 장서점검 프로그램 연동은 후속 검토.</p></div><span>팀 · 진행 중</span></li>
           </ul>
         </div>
       </div>
