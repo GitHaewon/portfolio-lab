@@ -135,27 +135,15 @@
             </figure>
             <p><strong>본인의 판단.</strong> MuJoCo와 ROS 2 기반 가상환경에서 기능을 순차적으로 시험하고 기록한 뒤 실물 차량으로 이전하는 연구 방향을 결정했습니다.</p>
             <p><strong>AI의 역할.</strong> 변경된 연구 방향에 맞춰 기술 대안과 단계별 계획을 검토하는 보조 역할입니다. 차량 제어 명령, 센서 토픽 및 주행 동작의 검증 결과는 확보 후 기록할 예정입니다.</p>
-            <h3 class="sub-heading">02 · 실험 방법 검토: Smoke Test와 정식 반복 실험의 구분</h3>
-            <p><strong>상황.</strong> 별도의 CartPole 강화학습 비교 실습에서 코드의 기본 동작을 확인하는 Smoke Test 결과와 알고리즘 성능을 평가하는 정식 학습 결과를 구분했습니다.</p>
+            <h3 class="sub-heading">02 · 개념 탐구: 이동 로봇에서 AI 에이전트의 역할</h3>
+            <p><strong>학습 배경.</strong> 에이전트와 모빌리티를 결합하는 초기 연구 주제를 검토하면서, 단순히 기술을 결합하는 것보다 각 시스템에서 에이전트가 실제로 담당하는 기능이 무엇인지 질문했습니다.</p>
             <figure class="prompt-evidence">
-              <div class="prompt-meta"><span>ChatGPT · 사용자 실험 기준 수정 요청</span><time datetime="2026-11-26">2026.11.26</time></div>
-              <blockquote>Smoke Test 결과가 아닌 5개 시드로 진행한 정식 학습 결과를 보내줘</blockquote>
-              <figcaption>실제 사용자 메시지 발췌 · 원본 화면 캡처 아님</figcaption>
+              <div class="prompt-meta"><span>ChatGPT · 개념 및 적용 방식 질문</span><time datetime="2026-10-12">2026.10.12</time></div>
+              <blockquote>이 7개 주제들에서 에이전트는 어떻게 적용되고 역활이 뭐야?</blockquote>
+              <figcaption>초기 에이전트·모빌리티 주제 탐색 대화의 사용자 메시지 발췌 · 원본 화면 캡처 아님</figcaption>
             </figure>
-            <p><strong>본인의 판단.</strong> 단순 실행 성공만으로 알고리즘의 성능을 판단할 수 없다고 보고, 서로 다른 5개의 난수 시드에서 반복 학습한 결과를 요구했습니다. 여러 초기 조건에서 얻은 결과를 비교하여 단일 학습 결과의 우연성에 대한 의존을 줄이는 것이 목적입니다.</p>
-            <p><strong>AI의 역할.</strong> 반복 실험 및 평가를 위한 코드와 결과 정리 보조. 실험 기록에서는 시드별 결과와 학습 조건을 비교할 수 있도록 관리합니다.</p>
-            <p><strong>연구와의 연결.</strong> 이는 별도 강화학습 수업의 실험 방법에 관한 사례입니다. 멀티 로봇 연구에서도 기본 동작 확인과 정식 PPO·MPPI 성능 비교를 구분하고 반복 실험을 수행할 계획입니다.</p>
-            <h3 class="sub-heading">03 · 관련 강화학습 실습: 구현보다 선정 근거와 검증을 우선</h3>
-            <p><strong>상황.</strong> 별도의 강화학습 수업에서 CartPole·MountainCar 알고리즘 비교 및 제어 실습을 준비하면서, 구현에 앞서 알고리즘 선정의 타당성을 다시 검토하도록 요구했습니다.</p>
-            <figure class="prompt-evidence">
-              <div class="prompt-meta"><span>ChatGPT · 사용자 검토 요청</span><time datetime="2026-11-25">2026.11.25</time></div>
-              <blockquote>전체적으로 실증 검증부터 다시 하고 넘어가자. 추가로 왜 그 알고리즘들을 쓰는지 검증도 해줘</blockquote>
-              <blockquote>왜 카트폴은 무주코로 안 해?</blockquote>
-              <blockquote>그럼 3번만 무주코로 하자</blockquote>
-              <figcaption>동일 대화의 사용자 메시지 3개 발췌 · 실제 화면 캡처 아님</figcaption>
-            </figure>
-            <p><strong>본인의 판단.</strong> 시뮬레이터와 알고리즘의 선택 근거를 검토한 뒤, 세 번째 과제에 MuJoCo를 사용하기로 결정했습니다.</p>
-            <p><strong>연구와의 연결.</strong> 관련 실습에서 적용한 기술 선정 및 검증 우선 원칙을 멀티 로봇 연구에도 적용합니다. 이 사례는 별도 수업의 개발 과정이며 멀티 로봇 주행의 실험 성과는 아닙니다.</p>
+            <p><strong>현재 연구와의 연결.</strong> 차량 에이전트의 근거리 주행 판단과 중앙 관제 에이전트의 작업 배분·통과 순서 조정은 서로 다른 역할입니다. 현재 연구는 이 구분을 바탕으로 단일 차량의 제어를 먼저 검증하고 여러 차량의 협업으로 확장하는 방향을 계획하고 있습니다.</p>
+            <p><strong>기록 범위.</strong> 위 질문은 초기 개념 탐색의 증빙입니다. PPO·MPPI·Hybrid A*의 세부 원리에 관한 학습이나 협업 제어의 실험 완료를 증명하는 자료는 아닙니다.</p>
             <p class="table-note">공개 범위: 대표 프롬프트 발췌만 표시하며 전체 대화, AI 사용량 및 확인되지 않은 결과는 공개하지 않습니다.</p>
           </section>
           <section aria-labelledby="research-log-title">
