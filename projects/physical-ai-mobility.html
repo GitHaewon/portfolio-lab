@@ -10,6 +10,13 @@
   <link rel="stylesheet" href="../assets/style.css?v=physical-ai-design">
   <link rel="stylesheet" href="../assets/mono.css?v=1">
   <script src="../assets/app.js" defer></script>
+  <style>
+    .prompt-evidence{margin:16px 0 20px;padding:16px 18px;border:1px solid #ddd;border-radius:8px;background:#f8f8f8;min-width:0}
+    .prompt-evidence .prompt-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#666;font-size:12px;font-weight:600}
+    .prompt-evidence blockquote{margin:12px 0;padding:12px 14px;background:#fff;border:1px solid #e0e0e0;border-radius:6px;font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+    .prompt-evidence figcaption{color:#666;font-size:12px;line-height:1.6}
+    @media(max-width:600px){.prompt-evidence{padding:12px}.prompt-evidence blockquote{padding:10px}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -118,15 +125,37 @@
           <section id="engineering-decisions" aria-labelledby="decision-title">
             <h2 id="decision-title">기술적 의사결정과 AI 활용</h2>
             <p class="detail-label">Human-Led AI-Assisted Development</p>
-            <p>연구 방향과 요구사항은 직접 설정하고, AI는 대안 조사, 설계 검토, 코드 구현 및 리뷰를 보조하는 도구로 활용합니다. 실험은 직접 실행하고 로그와 동작을 확인한 뒤 다음 단계로 넘어갑니다.</p>
-            <h3 class="sub-heading">01 · 실물 중심에서 가상환경 우선으로</h3>
-            <p><strong>직접 결정한 방향.</strong> AutoCAR III G를 바로 실물에서 실험하기보다 MuJoCo와 ROS 2에서 환경 인식, 경로 계획, 강화학습을 순차적으로 시험하고 실물로 이전하는 방향으로 전환했습니다.</p>
-            <blockquote class="physical-ai-next"><p>“실물자동차를 계속하는 것보다 먼저 무주코+ros2로 가상환경을 구축 후 slam, navigation(a*),강화학습으로 학습과 테스트를 하면서 기록을 남기면서 연구 후 실물 자동차를 연결해서 진행하자.”</p><p class="table-note">실제 사용자 프롬프트 일부 · 2026.11.19 · 텍스트 발췌</p></blockquote>
-            <p><strong>AI 활용 범위.</strong> 연구 단계 구체화, 기술 대안 조사 및 검증 방법 검토. <strong>확인할 근거.</strong> 차량 제어 명령, 센서 토픽, 위치 추정과 경로 추종 결과. 현재 기초 검증 단계이며 결과는 확보한 뒤 기록합니다.</p>
-            <h3 class="sub-heading">02 · 비교 실험과 기록을 우선하는 개발</h3>
-            <blockquote class="physical-ai-next"><p>“추가로 강화학습 모델은 여러개의 비교 실험을 해서 실험 결과를 기록할거야.”</p><p class="table-note">실제 사용자 프롬프트 일부 · 2026.11.20 · 텍스트 발췌</p></blockquote>
-            <p><strong>직접 설정한 요구사항.</strong> 여러 알고리즘을 비교하고 실험 조건과 결과를 남기며, 다른 개발 환경에서도 동일한 코드로 실행할 수 있도록 관리합니다. <strong>AI 활용 범위.</strong> 실험 코드와 설정 구조의 구현 보조 및 리뷰. 비교 실험 결과는 아직 확보하지 않았습니다.</p>
-            <!-- 실제 프롬프트 캡처를 확보하고 민감 정보를 가린 뒤 figure로 추가할 수 있습니다. 현재 발췌문은 실제 스크린샷이 아닙니다. -->
+            <p>연구자가 문제와 제약 조건을 정의하고, AI는 기술 조사·구현·검토를 보조합니다. 아래는 실제 대화에서 연구 방향을 변경하거나 AI의 제안을 보완한 사례입니다. 인용문은 실제 사용자 메시지의 일부이며, 원본 화면 캡처가 아닌 텍스트 발췌입니다.</p>
+            <h3 class="sub-heading">01 · 연구 방향 전환: 실물 우선 → 가상환경 우선</h3>
+            <p><strong>기존 방향.</strong> 실물 자율주행 차량을 중심으로 개발을 진행하는 계획이었습니다.</p>
+            <figure class="prompt-evidence">
+              <div class="prompt-meta"><span>ChatGPT · 사용자 메시지</span><time datetime="2026-11-19">2026.11.19</time></div>
+              <blockquote>실물자동차를 계속하는 것보다 먼저 무주코+ros2로 가상환경을 구축 후 slam, navigation(a*),강화학습으로 학습과 테스트를 하면서 기록을 남기면서 연구 후 실물 자동차를 연결해서 진행하자.</blockquote>
+              <figcaption>원문 일부 발췌 · 실제 화면 캡처 아님</figcaption>
+            </figure>
+            <p><strong>본인의 판단.</strong> MuJoCo와 ROS 2 기반 가상환경에서 기능을 순차적으로 시험하고 기록한 뒤 실물 차량으로 이전하는 연구 방향을 결정했습니다.</p>
+            <p><strong>AI의 역할.</strong> 변경된 연구 방향에 맞춰 기술 대안과 단계별 계획을 검토하는 보조 역할입니다. 차량 제어 명령, 센서 토픽 및 주행 동작의 검증 결과는 확보 후 기록할 예정입니다.</p>
+            <h3 class="sub-heading">02 · AI가 작성한 개발 지침 수정: GPU 환경과 비교 실험</h3>
+            <p><strong>기존 AI 작업.</strong> Codex에 전달할 개발 환경 및 라이브러리 구축 지침을 작성하는 과정에서 실제 장비 사용 조건과 비교 실험 요구사항을 보완했습니다.</p>
+            <figure class="prompt-evidence">
+              <div class="prompt-meta"><span>ChatGPT · 사용자 수정 요청</span><time datetime="2026-11-20">2026.11.20</time></div>
+              <blockquote>수정할게 좀 있어.<br>4090 외장 gpu는 학교에 두고 사용하는건데 현재는 집에서 작업하는 관계로 로컬 gpu인 5050을 사용할건데 학교에 가면 또 외장 gpu를 연결해서 사용할거야. 추가로 강화학습 모델은 여러개의 비교 실험을 해서 실험 결과를 기록할거야</blockquote>
+              <figcaption>원문 발췌 · 실제 화면 캡처 아님</figcaption>
+            </figure>
+            <p><strong>본인의 수정.</strong> 특정 GPU에 종속되지 않는 개발 환경, 여러 강화학습 알고리즘의 비교 및 실험 기록을 요구했습니다.</p>
+            <p><strong>반영 결과.</strong> 이후 Codex용 지침에 GPU 자동 인식과 실험 조건·결과 기록 요구사항을 포함했습니다. 이는 개발 지침의 수정이며, 알고리즘 비교 실험이 완료되었다는 의미는 아닙니다.</p>
+            <h3 class="sub-heading">03 · 관련 강화학습 실습: 구현보다 선정 근거와 검증을 우선</h3>
+            <p><strong>상황.</strong> 별도의 강화학습 수업에서 CartPole·MountainCar 알고리즘 비교 및 제어 실습을 준비하면서, 구현에 앞서 알고리즘 선정의 타당성을 다시 검토하도록 요구했습니다.</p>
+            <figure class="prompt-evidence">
+              <div class="prompt-meta"><span>ChatGPT · 사용자 검토 요청</span><time datetime="2026-11-25">2026.11.25</time></div>
+              <blockquote>전체적으로 실증 검증부터 다시 하고 넘어가자. 추가로 왜 그 알고리즘들을 쓰는지 검증도 해줘</blockquote>
+              <blockquote>왜 카트폴은 무주코로 안 해?</blockquote>
+              <blockquote>그럼 3번만 무주코로 하자</blockquote>
+              <figcaption>동일 대화의 사용자 메시지 3개 발췌 · 실제 화면 캡처 아님</figcaption>
+            </figure>
+            <p><strong>본인의 판단.</strong> 시뮬레이터와 알고리즘의 선택 근거를 검토한 뒤, 세 번째 과제에 MuJoCo를 사용하기로 결정했습니다.</p>
+            <p><strong>연구와의 연결.</strong> 관련 실습에서 적용한 기술 선정 및 검증 우선 원칙을 멀티 로봇 연구에도 적용합니다. 이 사례는 별도 수업의 개발 과정이며 멀티 로봇 주행의 실험 성과는 아닙니다.</p>
+            <p class="table-note">공개 범위: 대표 프롬프트 발췌만 표시하며 전체 대화, AI 사용량 및 확인되지 않은 결과는 공개하지 않습니다.</p>
           </section>
           <section aria-labelledby="research-log-title">
             <h2 id="research-log-title">연구 기록과 재현 자료</h2>
