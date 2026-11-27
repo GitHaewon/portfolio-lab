@@ -14,8 +14,42 @@
   <link rel="stylesheet" href="assets/style.css?v=physical-ai-rl">
   <link rel="stylesheet" href="assets/mono.css?v=1">
   <script src="assets/app.js?v=multi-category" defer></script>
+  <style>
+    .home-expanded .nav{gap:clamp(9px,1.1vw,16px)}
+    .home-expanded .nav a{font-size:12px}
+    .m-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #111}
+    .m-work-item{padding:25px 24px 25px 0;border-bottom:1px solid var(--line)}
+    .m-work-item:nth-child(even){padding-left:24px;padding-right:0;border-left:1px solid var(--line)}
+    .m-work-item h3{font-size:19px;margin:10px 0 8px}
+    .m-work-item p:not(.m-tag){font-size:13px;color:var(--sub);line-height:1.8;margin:0}
+    .m-tool-list{list-style:none;margin:0;padding:0 8px;border:1px solid #e8e8e8;border-radius:12px;width:100%;max-width:440px;background:#fff}
+    .m-tool-list li{display:flex;align-items:center;gap:8px;min-height:84px;padding:12px 0;border-bottom:1px solid #e8e8e8}
+    .m-tool-list li:last-child{border-bottom:0}
+    .m-tool-list img{width:46px;height:46px;object-fit:contain;flex:none}
+    .m-tool-list h3{font-size:15px;line-height:1.4;font-weight:600;letter-spacing:0;margin:0 0 4px}
+    .m-tool-list p{font-size:13px;line-height:1.55;color:#777;margin:0}
+    .m-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px;border-top:1px solid #111;padding-top:20px}
+    .m-gallery-grid figure{margin:0;min-width:0}
+    .m-gallery-grid a{display:block;overflow:hidden;background:#f4f4f4;aspect-ratio:4/3}
+    .m-gallery-grid img{width:100%;height:100%;object-fit:contain}
+    .m-gallery-grid figcaption{padding-top:10px;font-size:13px;color:var(--sub)}
+    .m-gallery-grid figcaption strong{display:block;color:#111;font-size:15px;margin-bottom:3px}
+    @media(max-width:1120px){
+      .home-expanded .menu-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;padding:9px;border:1px solid var(--line);border-radius:3px;background:none;cursor:pointer;flex:none}
+      .home-expanded .menu-toggle span{display:block;width:100%;height:2px;background:#111}
+      .home-expanded .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:10px 18px 18px;border-bottom:1px solid var(--line);background:#fff;max-height:calc(100dvh - 66px);overflow-y:auto}
+      .home-expanded .nav.is-open{display:flex}
+      .home-expanded .nav a{padding:10px 3px;font-size:14px}
+    }
+    @media(max-width:560px){
+      .m-work-grid,.m-gallery-grid{grid-template-columns:1fr}
+      .m-work-item:nth-child(even){padding-left:0;border-left:0}
+      .m-tool-list{max-width:none}
+      .m-tool-list p{font-size:12px}
+    }
+  </style>
 </head>
-<body>
+<body class="home-expanded">
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
   <header class="site-header" id="top">
     <div class="container header-inner">
@@ -24,7 +58,7 @@
       </a>
       <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
       <nav class="nav" id="primary-nav" aria-label="주 메뉴">
-        <a href="#home">Profile</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#activities">Activities</a><a href="#awards">Awards</a><a href="certificates.html">이수증</a><a href="licenses.html">자격증</a>
+        <a href="#home">Profile</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#activities">Activities</a><a href="#experience">Experience</a><a href="#how-i-work">How I Work</a><a href="#ai-tools">AI Tools</a><a href="#gallery">Gallery</a><a href="#awards">Awards</a><a href="certificates.html">이수증</a><a href="licenses.html">자격증</a>
       </nav>
     </div>
   </header>
@@ -179,11 +213,80 @@
       </div>
     </section>
 
+
+    <!-- EXPERIENCE & GROWTH -->
+    <section class="section m-split" id="experience" aria-labelledby="experience-title">
+      <div class="container m-split-grid">
+        <div class="m-split-head">
+          <p class="section-kicker">05 / Experience &amp; Growth</p>
+          <h2 id="experience-title" class="section-title">경험과 성장</h2>
+          <p class="section-lead">새로운 환경에서 사람들과 협업하고, 배운 것을 실제 문제에 적용해 온 경험입니다.</p>
+        </div>
+        <ul class="m-list" role="list">
+          <li><time datetime="2023-05">2023.05 ~ 07</time><div><h3>말레이시아 UTM 학생 교류 프로그램</h3><p>UTMSPACE 집중 영어 과정에 참여하며 해외 환경에서 영어로 소통하고 적응하는 경험을 쌓았습니다.</p></div><span>국제 교류</span></li>
+          <li><time datetime="2026-02">2026.01 ~ 02</time><div><h3>독일 THU · AICOSS AI 글로벌 프로그램</h3><p>영어 기반 AI 특별과정과 산학 챌린지에 참여했습니다. 장문 문서 처리 챗봇을 주제로 진행한 팀 활동에서 Best Software Engineering Team으로 선정되었습니다.</p></div><span>해외 산학 협업</span></li>
+          <li><span class="m-num">교육·팀 활동</span><div><h3>Microsoft × SKKU Agenthon</h3><p>생성형 AI와 AI 에이전트를 실습하고 Copilot Studio를 활용한 팀 프로젝트를 경험했습니다.</p></div><span>AI 협업</span></li>
+          <li><time datetime="2026-11">2026.11 ~</time><div><h3>전주대학교 도서관 협업</h3><p>현장의 장서점검 요구를 이해하고, 기존 프로그램의 제약을 고려해 책등 인식 데모와 평가 방법을 함께 발전시키고 있습니다.</p></div><span>기관 협업</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- HOW I WORK -->
+    <section class="section m-split" id="how-i-work" aria-labelledby="work-title">
+      <div class="container m-split-grid">
+        <div class="m-split-head">
+          <p class="section-kicker">06 / How I Work</p>
+          <h2 id="work-title" class="section-title">나의 업무 방식</h2>
+          <p class="section-lead">문제를 주도적으로 정의하고, 팀과 협력하며, 실행 결과에 책임지는 개발 방식을 지향합니다.</p>
+        </div>
+        <div class="m-work-grid">
+          <article class="m-work-item"><p class="m-tag">01 / Problem Ownership</p><h3>문제를 주도적으로 정의합니다.</h3><p>주어진 기능을 구현하는 데 그치지 않고, 문제가 발생한 원인과 제약 조건을 확인한 뒤 해결 방향을 정합니다.</p></article>
+          <article class="m-work-item"><p class="m-tag">02 / Collaboration</p><h3>함께 일할 수 있는 구조를 만듭니다.</h3><p>팀원의 담당 범위를 이해하고, 공통 개발 환경과 메시지 규약을 맞춰 각자의 결과가 연결될 수 있도록 합니다.</p></article>
+          <article class="m-work-item"><p class="m-tag">03 / AI-Native Workflow</p><h3>목적에 맞게 AI를 활용합니다.</h3><p>문제 정의, 기술 조사, 구현, 코드 리뷰에 AI 도구를 활용하되 대안의 선택과 최종 판단은 직접 내립니다.</p></article>
+          <article class="m-work-item"><p class="m-tag">04 / Responsibility</p><h3>결과를 확인하고 책임집니다.</h3><p>코드 실행과 실험 결과 확인을 직접 수행하고, 실패 원인과 검증 결과를 기록한 뒤 다음 단계로 넘어갑니다.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI TOOLS -->
+    <section class="section m-split" id="ai-tools" aria-labelledby="ai-tools-title">
+      <div class="container m-split-grid">
+        <div class="m-split-head">
+          <p class="section-kicker">07 / AI &amp; Development Tools</p>
+          <h2 id="ai-tools-title" class="section-title">AI 도구 활용</h2>
+        </div>
+        <ul class="m-tool-list" role="list">
+          <li><img src="data:image/webp;base64,UklGRsgCAABXRUJQVlA4ILwCAAAwEACdASouAC4APnk6l0kkoyIhI4sAkA8JaQARUf71+N+UQ+kflJyM7U/9E/KTgo+J/0r/HTgL/s/bB7U/m3/n+4N+pn+49YD1yeiP+zqwvqxK9dWExHYaVauT5xgt9SCgpBSugZtHpK+oYE4UsvfqOfO/yqokU1fvUAewN9JA12qcUjbNOKONrAAA/v8Smt6NbwskB4vxV2C/hWLN6982LD2wl+XIF/3WL/IsbOR8V5Rh4Lh71piS/+e/9Z+jubE3/RDGmv6R3GMypnOjpThnbOn4BiBE3+REw3YBdLN7dgrLGDDKOc6+hPO/tqkuOAICMOBMVLmOx5n2z2SNsTTC3Qne+5vEdxgPnc/JVjNi/O9+KXD6mK6vQL/amiNnmDle5PntYz7VJ3CrDv07wq0itVWYxGYGUOn+7rtvkQgp8c5927d9XTOMmDP44LOVSmL96tfpO/+IW7BmkhdfYZyWJNW266pINAFHrB+5pSFW/Gk4CxY5OlBa4gn2Y/IA4q/Ce1of6VxZWbyfTWlUK3gLHw6RloDXoxv4sT7XhDp0UoKVg38K5prZK3L4FINCe1FuEY9nLxtzXIH/BFlfnIOZhISgvzyI8+J0I/mMMGbj1h7G9/4YMcxTb24XH/1cJG9AqRQTLhxaZGUX0atbM+oyRqe77d7hI9I7yq3mZ1NRh7OtD+4SXfzP6ZITZ7UpOEzeyckw+EGNosWFZgwPLqGr9q6+IDrPD6wfbnO20tj2X3oa2r/nc9vf5KfZwJdAyf4N+iWetU/60HQVj16b08Vhb1GK42gbfNZaUvnNDu3taZqxI81k1lVqWI6Uf//Hb9CDdccFqP9uscqZuYMhs9lwIRnvmuFg95zJbeaqQ9viJ1go/YN2/rx9ush8yRcxTNElKisI1Ne7T6g/cohzOCyMbTK7dDGSHOxyQAAA" alt="" width="46" height="46" loading="lazy"><div><h3>ChatGPT</h3><p>문제 정의 · 기술 토론 · 연구 설계</p></div></li>
+          <li><img src="data:image/webp;base64,UklGRjABAABXRUJQVlA4ICQBAAAwBwCdASouAC4APnk6l0kkoyGhI4sAkA8JZQAdpWREX7FkKxKeWmtplh2JXZVcG1iReDftqXQxFMVF+mGu0QLjGJAA/vwmIBPDERp89IgDQ0vEaKTttmDEWO0GLHqj6oK9jhVTHvEg4ZmlBcB+d9QgL7Rejnw4vBTcCzYe/26tjhFLj7X6VRO14NwfCvMGbqS0zWKGjD6vh9FiTtgrcEw2JjfcSCKsrEvv/87Tgp2QDRHSTlf7PLV5ZlLH/7w126E4+JvCq9a4hIksF7jftZQ66wdhIFFbWXf9vDyZ4E1PBFJuctFe9ECyVAZ2NjLpgzIBID3oFwz0aPjGGqnF+tyUrTVfXv5vIt1/9BxoNm0O7ZA/ih/mR+NkNsKTlHRAZBMow8AA" alt="" width="46" height="46" loading="lazy"><div><h3>Codex</h3><p>코드 구현 · 리팩토링 · 개발 보조</p></div></li>
+          <li><img src="data:image/webp;base64,UklGRu4CAABXRUJQVlA4IOICAADwDQCdASouAC4APnk2l0gkoqIhJzgLaJAPCWwArkTDekbjAVOErtgP2g6bf0cf5zfEd5Hlx1S+OwSZ8rBnsNA//xtELiDaQrbH+4zokgFCF7UR2h7d3HBV2LUk5dACXXkpHJmZJtPsBMJtA8jvZtQ2KkUkZ6uBmAAA/v9deF4NoHg325Ual/2bwso/qrKxrmOWIYr5JBSMvi/t/1hKHVXYcPmIP6g5L+goOjUYVWlJc/x2iWGXyaM/XyMcxf/ddhcMBFMtaMR+ssKQUgO9rji2fw3kpZ0zUZmdOaGu5RTOHTtGa0we0+QKF2jHU4poemhVyBVWo1Xz7Hgl03T3KQ5o9/AKj2P8jU6jI3/tM7W8EvtoXh9+IqB7iFq/6wnzYNiGEFXzU5h4FU3oLdkplEw1cZmEGf8G2nu4twluex553mNjfpT/xrOh5ayCYBAtdgBVPf3THzynECQqoAEegHjlzhybElGMgE3p6w27N7sLV/zy7+YrRAktIaZxY9QKem71x8yO89wbZSv0L2sAeUq+UQ42IGIsWT50tzPxTGNlzMaNW1dcsfvpVOgGgmPEs1OZefVvMuSViLo+WPNWqWfvPigfhLMTWt5WwFiQcIlgmmtBTELjSVGGAt0WU1rMKYm69B7o+k6q6r66z6R7/hy5cTgrSPf9SLrHQKNg0vaytMGo7tU836d78uXu0MubIVK7kT9+aZRP2c+nvA7s86h+OeBILX1wO0cdhWfkma3U/+91XVv4dxis4NM79K6ChoAssU9piP1lDgbUcN18bVc9H7FZu73a8K02Y+bu94Jcn566+4cvIEwLTVwuTfY07S/ksS6shaO7+pNMlf64G34NVRwt/f28/SuaWFooNiNWL98XWh4wwSaa1xVPaftYDCALyHksEfnKFGRMGRc3a3oPodD7cGNlyNOeY4iOWjc1OA4Dw0L1d1x3IDR4lVF4ZaWmJdZ8bCX7OiVrLicSkLMAAAA=" alt="" width="46" height="46" loading="lazy"><div><h3>Claude · Claude Code</h3><p>기술적 대안 검토 · 코드 리뷰</p></div></li>
+          <li><img src="data:image/webp;base64,UklGRmoCAABXRUJQVlA4IF4CAACQDACdASouAC4APnk2lEgkoqIhJyyQkA8JaQARW38HkB/5/wSfCf0zdrdwqeOP8bxqYUB6gehr6Z9Sb+v766ayrPI8TYnEiFqfLCpZ6vYIc/vxbaD2rVQStv+LknoJS6VMiWzESKoGwO8woLAAAP7+7LL6+MVg/tP2/+Kcf/DC92JLDN3b7pkvGVx23ITDzhjGg1cib6cvHABUV/5zHK+/mxzu+zyLTw+xmZCUo5ZbFW0OFDIX+aeRvONv7Auixvp6HmhMAXOS32PevyKsjPmP7+/TLLwokld2EOvSc+IPh+P6bcnR7UBbXou+3WvETnhpCR0BhcJv/cxy/Cy/VXLDGp2S38gTG/pEQfdam4hNdHK8tuNYML8IdtnRakx8oH4cgJLVydH8sQcguOD57+8RvX+XoORCr5sckDGnwp7mhg++uzYED60szqSCZ+Hpb/hf1bA9Knh8m8OkUBjMmhn6CB1ejBNMjU+X6fcaZ//afk0sDP8XHYvmf8q8PeSLllSSX3OytY2+wH/eqeqws3bIL/KkmiCA9T1KrfAT8XnlbcC2rjMu83/+TTA5FPjkGwi+dRzqiCqme8Qk/Ebw3XWVINroPLVkIOwanfG3sFrFkT7iA8E/aGzD7hdu3H16Elr8MOiKDiah99DqBmwcW40XIj6C/xUO74cR3vh6lsMM3m/Y3yxgMPtiM6sQleDkw1BL50Y6SBlBzwDmHJyaQE9DQylL1OA5AlTwqN9740N32G8Y11VTelGWjImY/qNre9M4qJTF1cDl7/O6qF+1mmSE3c5jiOYOXpHe82GAAAA=" alt="" width="46" height="46" loading="lazy"><div><h3>Notion</h3><p>연구 기록 · 프로젝트 관리</p></div></li>
+          <li><img src="data:image/webp;base64,UklGRu4BAABXRUJQVlA4IOIBAACQCgCdASouAC4APnksk0ckoiGhLjgMyJAPCWkABEOfHp9JdMAxZqFt3Rx5aGtIIJLFeP/+1pj+FSZfAWmOs4/AA9eXZnI0xub9DgoMLq/MbmsgihllVbtIgsnmlAAA/v92e2fsHwvGnnogKKZD5HiP8gnDNrvP2IAbg/dpELFW5okl4XzL1lr3Q8p/8VqZTPM1VCMhNVU1xsOEJ50xi6dJczj07CG4uGyT0iU78PUmAOun8U/fjDacXkEdKe8luAALnoCRpHXtIjYZ6A0cNWlhOrgyhebjckvvQMIsM0a6o/stc4BZsxPIsQBmrBGJDkMxPFePdA/mkIBW9rs+kad3sOhMU/SXMYh5O5CPuJcva9xnoPPZhVuf2XCFeBKtRY+I8o4f6T1p0zdN10uGGWkqqydz2UzW6PsT+RT1z8Y5cFn853IyR7P10UlPDv1/L6IetbGafpj3EnHndaBPPE8M0GhBIwRDuQRPtjRpR9VbczrcjvBXG6TslJKtlAov1/3lXbv76utLWdil0Qhrr95P/ilD6wPoBze23jFE8eSxC9c14txezd//NWfneuw767TT5n5X7fbz8NfXujmmZ0TT+2xxVU7W9A8RbZ+KWWumDQapT8jP6oYiSYdTr5rOfgIQAA==" alt="" width="46" height="46" loading="lazy"><div><h3>GitHub</h3><p>버전 관리 · 협업 · 결과물 관리</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ACTIVITY GALLERY -->
+    <section class="section m-split" id="gallery" aria-labelledby="gallery-title">
+      <div class="container m-split-grid">
+        <div class="m-split-head">
+          <p class="section-kicker">08 / Activity Gallery</p>
+          <h2 id="gallery-title" class="section-title">활동 갤러리</h2>
+          <p class="section-lead">프로젝트 개발 과정과 활동의 기록을 모았습니다.</p>
+        </div>
+        <div class="m-gallery-grid">
+          <figure><a href="assets/awards/thu-aicoss-certificate.jpg" target="_blank" rel="noopener"><img src="assets/awards/thu-aicoss-certificate.jpg" alt="THU AICOSS 수상 증서" loading="lazy"></a><figcaption><strong>THU AICOSS Industry Challenge</strong>2026.02 · 해외 산학 챌린지 수상 기록</figcaption></figure>
+          <figure><a href="assets/industrial-sim/gazebo-world.jpg" target="_blank" rel="noopener"><img src="assets/industrial-sim/gazebo-world.jpg" alt="Gazebo 스마트 팩토리 시뮬레이션 월드" loading="lazy"></a><figcaption><strong>Industrial Sim Capstone</strong>2026.07 · 스마트 팩토리 시뮬레이션 개발</figcaption></figure>
+          <figure><a href="assets/industrial-sim/rviz-nav2.jpg" target="_blank" rel="noopener"><img src="assets/industrial-sim/rviz-nav2.jpg" alt="RViz2에 표시된 AMCL 위치 추정과 Nav2 경로" loading="lazy"></a><figcaption><strong>AMR 주행 검증</strong>2026.07 · RViz2 및 Nav2 개발 기록</figcaption></figure>
+          <figure><a href="assets/jj-library/test-detection-02.jpg" target="_blank" rel="noopener"><img src="assets/jj-library/test-detection-02.jpg" alt="책등 청구기호 라벨 검출 결과" loading="lazy"></a><figcaption><strong>전주대학교 도서관 협업</strong>2026.11 · 책등 라벨 검출 실험 기록</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
     <!-- AWARDS -->
     <section class="section m-split" id="awards" aria-labelledby="awards-title">
       <div class="container m-split-grid">
         <div class="m-split-head">
-          <p class="section-kicker">05 / Awards</p>
+          <p class="section-kicker">09 / Awards</p>
           <h2 id="awards-title" class="section-title">수상 이력</h2>
         </div>
         <ul class="m-list" role="list">
