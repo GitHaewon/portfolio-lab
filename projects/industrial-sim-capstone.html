@@ -10,6 +10,13 @@
   <link rel="stylesheet" href="../assets/style.css?v=capstone-review">
   <link rel="stylesheet" href="../assets/mono.css?v=1">
   <script src="../assets/app.js" defer></script>
+  <style>
+    .prompt-evidence{margin:16px 0 20px;padding:16px 18px;border:1px solid #ddd;border-radius:8px;background:#f8f8f8;min-width:0}
+    .prompt-evidence .prompt-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#666;font-size:12px;font-weight:600}
+    .prompt-evidence blockquote{margin:12px 0;padding:12px 14px;background:#fff;border:1px solid #e0e0e0;border-radius:6px;font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+    .prompt-evidence figcaption{color:#666;font-size:12px;line-height:1.6}
+    @media(max-width:600px){.prompt-evidence{padding:12px}.prompt-evidence blockquote{padding:10px}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -125,6 +132,30 @@
               <li><strong>순차 운송 병목.</strong> 상자가 한 대씩 이동해 운송이 전체 시간의 약 80%를 차지했습니다. 여러 대가 동시에 움직이면서 서로 길을 양보하고 각자 판단하는 문제는 이 프로젝트에서 풀지 못했고, 이후 <a href="physical-ai-mobility.html">Physical AI 프로젝트</a>에서 강화학습과 멀티에이전트로 이어서 다루고 있습니다.</li>
               <li><strong>실제 장비 연동.</strong> 실제 PLC, 카메라, 로봇팔 드라이버 연동은 범위 밖이지만, 표준 ROS 2 인터페이스로 설계해 확장할 수 있게 했습니다.</li>
             </ul>
+          </section>
+          <section id="engineering-decisions" aria-labelledby="decision-title">
+            <p class="detail-label">07 / HUMAN-LED AI-ASSISTED DEVELOPMENT</p>
+            <h2 id="decision-title">기술적 의사결정과 AI 활용</h2>
+            <p>기존 구현과 실측 결과를 바탕으로, 시스템 동작 원리와 설계 한계를 검토하는 학습용 프롬프트를 구성했습니다. 실제 과거 대화가 아닌 재구성 예시입니다.</p>
+            <h3 class="sub-heading">01 · 비동기 센서 처리와 상태 머신의 전이 조건</h3>
+            <p><strong>검토 배경.</strong> RGB-D 비전 인식의 지연으로 물품이 픽업 지점을 지나치는 문제와, 여러 ROS 2 노드가 신호를 주고받는 공정의 상태 전이를 검토합니다.</p>
+            <figure class="prompt-evidence">
+              <div class="prompt-meta"><span>기술 토론 프롬프트</span><span>학습용 재구성 예시</span></div>
+              <blockquote>RGB-D 영상 처리와 컨베이어 제어가 서로 다른 주기로 동작하면, 인식 결과를 받은 시점에 물품의 실제 위치가 이미 달라져 있을 수 있다고 생각해. 단순히 인식 신뢰도 임계값을 조정하는 것으로는 위치와 타이밍의 불일치를 해결하기 어렵지 않을까? 센서 타임스탬프, 처리 지연, 컨베이어 속도가 정지 위치 오차에 어떤 영향을 주는지 설명해줘.</blockquote>
+              <blockquote>상태 머신에서 명령 발행과 실제 동작 완료를 같은 사건으로 취급하면 다음 단계가 너무 일찍 시작될 수 있어. 로봇팔의 관절 실측값과 물품의 준비 신호를 전이 조건으로 두는 방식에서 중복 메시지, 시간 초과, 이전 배치의 늦은 신호를 어떻게 검증해야 할지 검토해줘. 논리 카메라를 주 신호로 쓰는 현재 방식은 실물에서 사용할 수 없다는 한계도 함께 고려하고 싶어.</blockquote>
+              <figcaption>기존 프로젝트 설계와 기록을 바탕으로 작성한 가상 프롬프트 예시 · 실제 과거 대화 또는 화면 캡처가 아님</figcaption>
+            </figure>
+
+            <p><strong>구현 근거.</strong> 현재 프로젝트는 논리 카메라와 비전 보조 신호를 사용하고, 관절 실측값으로 목표 도달을 판정합니다. <a href="#problems-title">문제 해결 기록</a>과 <a href="#feature-title">핵심 구현</a>에서 실제 변경 사항을 확인할 수 있습니다. 타임스탬프 기반 제어 개선은 검토 주제이며 구현 완료로 주장하지 않습니다.</p>
+            <h3 class="sub-heading">02 · 순차 운송 병목과 다중 AMR의 제어 문제</h3>
+            <figure class="prompt-evidence">
+              <div class="prompt-meta"><span>기술 토론 프롬프트</span><span>학습용 재구성 예시</span></div>
+              <blockquote>시드 42의 한 번의 실행에서 전체 606초 중 운송 구간이 약 488초였어. 전체 처리 시간은 로봇팔 속도만 개선한다고 크게 줄어들지 않을 것 같은데, 공정별 처리 시간과 로봇의 유휴 시간, 작업 대기 시간을 분리해서 병목을 분석하는 방법을 검토해줘.</blockquote>
+              <blockquote>AMR 세 대를 동시에 이동시키면 운송 시간이 줄어들 가능성이 있지만, 좁은 통로의 충돌이나 교착상태 때문에 오히려 지연될 수도 있다고 생각해. 순차 운송을 기준선으로 두고 동일한 물품 배치와 초기 조건에서 동시 운송의 전체 완료 시간, 충돌, 대기 시간, 배송 성공률을 비교하는 실험이 타당한지 검토해줘.</blockquote>
+              <figcaption>기존 프로젝트 설계와 기록을 바탕으로 작성한 가상 프롬프트 예시 · 실제 과거 대화 또는 화면 캡처가 아님</figcaption>
+            </figure>
+
+            <p><strong>실측 근거와 한계.</strong> <a href="#result-title">실측 결과</a>는 시드 42의 단일 실행이며 배송 3/3건, 단위 테스트 20/20 통과를 기록했습니다. 동시 운송 비교는 아직 수행하지 않았으며 이후 멀티 로봇 연구의 문제 정의와 연결됩니다.</p>
           </section>
           <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> 프로젝트 목록으로</a>
         </div>
